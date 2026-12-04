@@ -218,6 +218,37 @@
           ],
           "additionalProperties": false
         },
+        "templates": {
+          "type": "object",
+          "properties": {
+            "categories": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[^\\n]*$"
+                  }
+                },
+                "required": [
+                  "name",
+                  "description"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "categories"
+          ],
+          "additionalProperties": false
+        },
         "office": {
           "type": "object",
           "properties": {

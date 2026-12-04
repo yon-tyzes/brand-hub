@@ -239,6 +239,16 @@ export function checkBrand(src: BrandSource): { problems: Problem[]; warnings: W
         problems.push({ file: at, problem: `quickDownloads: asset "${ref}" is ${statusOf.get(ref)}, only locked assets show on the site. Lock it or remove it from quickDownloads`, code: "reference", field: "quickDownloads", ref });
       }
     }
+    // Template category descriptions: each names a category some template uses.
+    const categories = new Set(records.flatMap(({ record: r }) => (r.type === "template" ? [r.category] : [])));
+    for (const c of brand.modules.templates?.categories ?? []) {
+      if (!categories.has(c.name)) {
+        problems.push({
+          file: at, code: "reference", field: "modules", ref: c.name,
+          problem: `modules.templates.categories: no template has category "${c.name}". Use one of: ${[...categories].join(", ") || "(no templates)"}`,
+        });
+      }
+    }
     for (const key of ["colors", "grounds"] as const) {
       for (const ref of brand.modules.icons?.[key] ?? []) if (!colorIds.has(ref)) problems.push({ file: at, problem: `modules.icons.${key}: color "${ref}" does not exist`, code: "reference", field: "modules", ref });
     }

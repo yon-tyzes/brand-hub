@@ -1,6 +1,6 @@
 // brand.json (spec sections 5 and 10).
 import { z } from "zod";
-import { fileWith, hex, id } from "./asset.ts";
+import { fileWith, hex, id, oneLine } from "./asset.ts";
 
 /**
  * Brand values the shell reads (spec section 10). The engine owns every other visual value; the 0.1 shell keys
@@ -18,6 +18,9 @@ export const guideChapter = z.strictObject({ id, title: z.string().min(1) });
 
 /** A section of the Fonts page. Fonts name theirs in `group`. */
 export const fontGroup = z.strictObject({ id, title: z.string().min(1), help: z.string().min(1).optional() });
+
+/** A Templates page category, by the name templates give in `category`, with a line shown while it is selected. From 0.3.2. */
+export const templateCategory = z.strictObject({ name: z.string().min(1), description: oneLine });
 
 /** The twelve color slots of an Office theme, in the order Office lists them (spec section 7). */
 export const OFFICE_COLOR_SLOTS = ["dk1", "lt1", "dk2", "lt2", "accent1", "accent2", "accent3", "accent4", "accent5", "accent6", "hlink", "folHlink"] as const;
@@ -87,6 +90,12 @@ export const brand = z.strictObject({
           groups: z.array(fontGroup).refine((gs) => new Set(gs.map((g) => g.id)).size === gs.length, { message: "group ids must be unique" }),
         })
         .optional(),
+      /** Templates page settings: a one-line description for any category (spec section 5, Template categories). */
+      templates: z
+        .strictObject({
+          categories: z.array(templateCategory).refine((cs) => new Set(cs.map((c) => c.name)).size === cs.length, { message: "category names must be unique" }),
+        })
+        .optional(),
       /** Office theme. Without it there is no /office page (spec sections 7 and 14). */
       office: officeTheme.optional(),
     })
@@ -95,6 +104,7 @@ export const brand = z.strictObject({
 
 export type GuideChapter = z.infer<typeof guideChapter>;
 export type FontGroup = z.infer<typeof fontGroup>;
+export type TemplateCategory = z.infer<typeof templateCategory>;
 export type OfficeTheme = z.infer<typeof officeTheme>;
 export type BrandTokens = z.infer<typeof brandTokens>;
 export type Brand = z.infer<typeof brand>;

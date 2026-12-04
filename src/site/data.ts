@@ -221,6 +221,8 @@ export function createSite(input: SiteInput) {
       }));
     },
     /** Font groups in order, each with its locked fonts. Undefined when the brand sets no groups. Empty groups are left out. */
+    /** A template category's one-line description, when brand.json gives one. */
+    templateCategoryDescription: (name: string) => input.brand.modules.templates?.categories.find((c) => c.name === name)?.description,
     fontGroups: () => {
       const groups = input.brand.modules.fonts?.groups;
       if (!groups) return undefined;

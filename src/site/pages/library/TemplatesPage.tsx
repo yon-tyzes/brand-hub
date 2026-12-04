@@ -2,7 +2,8 @@
 // and one card per template with the formats it has. "Open in Canva" is the primary button when there is a
 // Canva link; Word, PowerPoint, and PDF follow. A template with variants gets a switcher of labeled chips on
 // native radio inputs: picking one swaps the thumbnail and, when variants set their own formats, the buttons.
-// The stylesheet does the swap, so the page needs no script for it.
+// The stylesheet does the swap, so the page needs no script for it. A category's description line shows
+// under the chips while that category is selected (src/scripts/filter.ts).
 import type { TemplateAsset, TemplateVariant } from "../../../../schemas/asset.ts";
 import { MODULES } from "../../../modules/registry.ts";
 import { slug, type Site } from "../../data.ts";
@@ -80,6 +81,10 @@ export function TemplatesPage() {
           {categories.map((c) => <Chip key={c} pressed={false} data-filter-value={slug(c)}>{c}</Chip>)}
         </div>
       )}
+      {categories.length > 1 && categories.map((c) => {
+        const description = site.templateCategoryDescription(c);
+        return description && <p key={c} className="filter-description" data-filter-description={slug(c)} hidden>{description}</p>;
+      })}
       <ul className="library-grid template-grid" role="list" aria-label="Templates">
         {templates.map((t) => (
           <li key={t.id} data-filter-item="" data-values={slug(t.category)}>
