@@ -94,13 +94,15 @@ const FILE_FORMATS = [
   ["docx", "Word"],
   ["pptx", "PowerPoint"],
   ["pdf", "PDF"],
+  ["png", "Download"],
+  ["jpg", "Download"],
 ] as const;
 
 /** The image that stands for a template: its first variant's, when it has variants (spec section 5). */
 export const templateThumbnail = (t: TemplateAsset) => t.variants?.[0]?.thumbnail ?? t.thumbnail;
 
 /**
- * A template's formats in button order (spec section 5): Canva first, then Word, PowerPoint, and PDF. Only the
+ * A template's formats in button order (spec section 5): Canva first, then Word, PowerPoint, PDF, and image files. Only the
  * formats it has. A 0.1 `url` stands in as one "Open template" link when no format is set. With variants, the
  * links are those of `variant` (the first by default), which falls back to the template's own formats.
  */
@@ -108,9 +110,12 @@ export function templateLinks(t: TemplateAsset, urlFor: (path: string) => string
   const out: TemplateLink[] = [];
   const formats = variant?.formats ?? t.formats;
   if (formats.canva) out.push({ format: "canva", label: "Open in Canva", href: formats.canva, external: true });
+  // An image is downloaded as is: "Download", or "Download PNG" and "Download JPG" when a template has both.
+  const both = !!(formats.png && formats.jpg);
   for (const [format, label] of FILE_FORMATS) {
     const path = formats[format];
-    if (path) out.push({ format, label, href: urlFor(path), external: false, filename: fileName(path) });
+    const text = both && (format === "png" || format === "jpg") ? `${label} ${format.toUpperCase()}` : label;
+    if (path) out.push({ format, label: text, href: urlFor(path), external: false, filename: fileName(path) });
   }
   if (!out.length && t.url) out.push({ format: "link", label: "Open template", href: t.url, external: isExternal(t.url) });
   return out;

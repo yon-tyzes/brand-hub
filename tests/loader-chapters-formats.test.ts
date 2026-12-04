@@ -69,7 +69,7 @@ describe("template formats", () => {
     const { brandDir } = demoCopy();
     withTemplates(brandDir, [template({ formats: {} })]);
     expect(loadError(brandDir).problems).toEqual([
-      expect.objectContaining({ id: "template-letterhead", field: "formats", problem: "formats: needs at least one of canva, docx, pptx, or pdf" }),
+      expect.objectContaining({ id: "template-letterhead", field: "formats", problem: "formats: needs at least one of canva, docx, pptx, pdf, png, or jpg" }),
     ]);
   });
 

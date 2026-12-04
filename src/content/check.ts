@@ -211,7 +211,7 @@ export function checkBrand(src: BrandSource): { problems: Problem[]; warnings: W
       }
     }
     if (record.type === "template" && !Object.values(record.formats).some(Boolean) && !record.url) {
-      problems.push({ file: src.label(file), id: record.id, code: "schema", field: "formats", problem: "formats: needs at least one of canva, docx, pptx, or pdf" });
+      problems.push({ file: src.label(file), id: record.id, code: "schema", field: "formats", problem: "formats: needs at least one of canva, docx, pptx, pdf, png, or jpg" });
     }
     if (record.type === "template") for (const ref of record.rules) if (!ruleIds.has(ref)) missing("rules", "rule", ref);
     if (record.type === "font" && brand && record.status !== "retired") {

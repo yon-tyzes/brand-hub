@@ -132,7 +132,7 @@ Each template offers up to four formats: Canva, Word (.docx), PowerPoint (.pptx)
 - At least one format is required. The build fails on a template with none.
 - Canva is the recommended format. When a template has a Canva link, its card's primary button is "Open in Canva," and the other formats follow as secondary buttons labeled "Word," "PowerPoint," and "PDF."
 - Only the formats a template has are shown. No empty or disabled buttons.
-- From 0.3.2, a template may also be an image: `formats.png` and `formats.jpg` are file paths under `files/` ending in `.png` and `.jpg` (or `.jpeg`). Each gets a button labeled "Download" that downloads the original file, byte for byte, under the same file name rule as the other template files (the file's own name). The build fails on a missing file. Variants take the same keys.
+- From 0.3.2, a template may also be an image: `formats.png` and `formats.jpg` are file paths under `files/` ending in `.png` and `.jpg` (or `.jpeg`). Each gets a button labeled "Download" ("Download PNG" and "Download JPG" when a template has both) that downloads the original file, byte for byte, under the same file name rule as the other template files (the file's own name). The build fails on a missing file. Variants take the same keys.
 
 ### Template previews
 

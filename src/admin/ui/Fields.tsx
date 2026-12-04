@@ -499,6 +499,8 @@ const TEMPLATE_FILES = [
   { key: "docx", label: "Word", accept: [".docx"] },
   { key: "pptx", label: "PowerPoint", accept: [".pptx"] },
   { key: "pdf", label: "PDF", accept: [".pdf"] },
+  { key: "png", label: "PNG image", accept: [".png"] },
+  { key: "jpg", label: "JPG image", accept: [".jpg", ".jpeg"] },
 ] as const;
 
 /** Canva link and file slots for a template. At least one is required (checked by validate). */

@@ -160,7 +160,13 @@ const templateFormats = z.strictObject({
   docx: fileWith(".docx").optional(),
   pptx: fileWith(".pptx").optional(),
   pdf: fileWith(".pdf").optional(),
+  /** An image template, such as a background, downloaded as the original file. From 0.3.2. */
+  png: fileWith(".png").optional(),
+  jpg: brandPath.refine((p) => /\.jpe?g$/i.test(p), { message: "must point to a .jpg file" }).optional(),
 });
+
+/** Template formats that are files under files/, in button order. */
+export const TEMPLATE_FILE_FORMATS = ["docx", "pptx", "pdf", "png", "jpg"] as const;
 
 /** The most variants one template card offers; the stylesheet has a rule for each position. */
 export const MAX_TEMPLATE_VARIANTS = 8;
