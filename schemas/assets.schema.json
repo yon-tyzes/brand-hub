@@ -817,6 +817,13 @@
             "type": "string",
             "minLength": 1
           },
+          "thumbnailFit": {
+            "type": "string",
+            "enum": [
+              "cover",
+              "contain"
+            ]
+          },
           "rules": {
             "default": [],
             "type": "array",

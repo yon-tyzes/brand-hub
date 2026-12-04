@@ -189,6 +189,8 @@ export const templateAsset = z.strictObject({
   /** 0.1 template link, read as a single "Open template" link with a build warning until moved to `formats`. */
   url: link.optional(),
   thumbnail: brandPath,
+  /** How the thumbnails fill the card's 4:3 box: cropped to fill it (cover, the default) or shown whole (contain). From 0.3.2. */
+  thumbnailFit: z.enum(["cover", "contain"]).optional(),
   rules: z.array(id).default([]),
   /** Versions of one design, such as two colors. The first is the default and stands for the template everywhere. */
   variants: z

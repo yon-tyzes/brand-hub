@@ -11,6 +11,14 @@ export const templateFields: FieldDef[] = [
   },
   { key: "thumbnail", kind: "file", accept: [".png", ".jpg", ".jpeg", ".webp", ".svg"], label: "Thumbnail", help: "An image of the template, shown on its card. A 4 by 3 image works best." },
   {
+    key: "thumbnailFit", kind: "select", label: "Preview", optional: true,
+    help: "Show the whole thumbnail for images that must not be cut off, like backgrounds.",
+    options: [
+      { value: "cover", label: "Fill the box" },
+      { value: "contain", label: "Show the whole image" },
+    ],
+  },
+  {
     key: "variants", kind: "template-variants", label: "Variants", optional: true,
     help: "Versions of this design, such as two colors. People switch between them on the card. The first one shows by default.",
   },

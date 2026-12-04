@@ -36,7 +36,7 @@ function TemplateCard({ site, t }: { site: Site; t: TemplateAsset }) {
       id={t.id}
       size="lg"
       headingLevel={2}
-      className="template-card"
+      className={t.thumbnailFit === "contain" ? "template-card template-card-contain" : "template-card"}
       title={t.label}
       help={t.help}
       well={variants ? variants.map((v, i) => thumb(v.thumbnail, `${t.label}, ${v.label}`, i + 1)) : thumb(t.variants?.[0]?.thumbnail ?? t.thumbnail, t.label)}
