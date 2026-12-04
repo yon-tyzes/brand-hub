@@ -425,6 +425,8 @@ The inspector covers the 0.2 data additions: template formats (a Canva link fiel
 
 From 0.2.2: the font inspector has a group select (from `modules.fonts.groups`) and a web files slot, and the template inspector has a variants list (label, thumbnail, and optional format files per variant). Brand settings add the brand guide PDF slot and the font group list.
 
+From 0.3.2: the template inspector has PNG and JPG file slots under Formats and a Preview select for `thumbnailFit`. Category descriptions are edited in `brand.json` only.
+
 ### Upload handling
 
 - Size cap from config (default 25 MB). Larger files get a clear message and a link field instead.

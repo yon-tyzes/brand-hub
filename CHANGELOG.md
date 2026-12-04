@@ -2,6 +2,24 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Instances pin a tag, for example `github:yon-tyzes/brand-hub#v0.1.0`.
 
+## 0.3.2 (2026-12-04)
+
+Image templates. Every addition is optional: 0.3.1 instances build unchanged, with no new warnings.
+
+### Templates
+
+- Templates and template variants take two new formats, `png` and `jpg`, each a file under `files/` (`.jpg` or `.jpeg` for `jpg`). The card's button reads "Download" and downloads the original file, byte for byte, under the file's own name, like the other template files. A template with both reads "Download PNG" and "Download JPG". The build fails on a missing file. Search shows the same Download action.
+- `"thumbnailFit": "contain"` shows the whole thumbnail inside the card's 4:3 box, with no cropping, on the shell's subtle surface in light and dark. The default, `"cover"`, fills and crops the box as before. Nothing else about the card changes.
+- `brand.json` takes `modules.templates.categories: [{ "name", "description" }]`. The one-line description shows under the filter chips while its category is selected, and not with "All" selected. The build fails on a name no template uses, or on a name listed twice.
+
+### Editor
+
+- The template inspector has PNG and JPG file slots under Formats, and a Preview select for `thumbnailFit`.
+
+### Demo
+
+- Adds "Video call background", a 16:9 PNG template with `thumbnailFit: "contain"`, in a new Backgrounds category with a description.
+
 ## 0.3.1 (2026-11-05)
 
 Makes the email signature easier to find. No data or config changes: 0.3.0 instances build unchanged.
