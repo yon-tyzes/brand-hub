@@ -789,6 +789,14 @@
               "pdf": {
                 "type": "string",
                 "minLength": 1
+              },
+              "png": {
+                "type": "string",
+                "minLength": 1
+              },
+              "jpg": {
+                "type": "string",
+                "minLength": 1
               }
             },
             "additionalProperties": false
@@ -808,6 +816,13 @@
           "thumbnail": {
             "type": "string",
             "minLength": 1
+          },
+          "thumbnailFit": {
+            "type": "string",
+            "enum": [
+              "cover",
+              "contain"
+            ]
           },
           "rules": {
             "default": [],
@@ -853,6 +868,14 @@
                       "minLength": 1
                     },
                     "pdf": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "png": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "jpg": {
                       "type": "string",
                       "minLength": 1
                     }

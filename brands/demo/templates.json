@@ -79,5 +79,31 @@
     "rules": [
       "logo-clear-space"
     ]
+  },
+  {
+    "id": "template-video-call-background",
+    "label": "Video call background",
+    "status": "locked",
+    "version": "1.0",
+    "updated": "2026-12-04",
+    "audience": "public",
+    "help": "Video calls, 16:9.",
+    "order": 4,
+    "keywords": [
+      "background",
+      "video call",
+      "meeting"
+    ],
+    "governedBy": [
+      "template-type"
+    ],
+    "type": "template",
+    "category": "Backgrounds",
+    "formats": {
+      "png": "files/templates/video-call-background.png"
+    },
+    "thumbnail": "files/templates/video-call-background.png",
+    "thumbnailFit": "contain",
+    "rules": []
   }
 ]

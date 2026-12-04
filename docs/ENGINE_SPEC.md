@@ -118,7 +118,7 @@ Module extensions (summary):
 | gradient | `stops[]` { hex, at? }, `angle?` (from 0.3, section 14) |
 | font | `family`, `role`, `weights[]`, `files` { static[], variable[], web[]? }, `license`, `install`, `group?` |
 | icon | `svgPath`, `group`, `pinned`, `source`, `standIn?` |
-| template | `category`, `formats` { canva?, docx?, pptx?, pdf? }, `thumbnail`, `rules[]`, `variants[]?` |
+| template | `category`, `formats` { canva?, docx?, pptx?, pdf?, png?, jpg? }, `thumbnail`, `thumbnailFit?` (cover, contain), `rules[]`, `variants[]?` |
 | photo-source | `provider` (dropbox, drive, sharepoint, url), `url`, `access` (open, sign-in), `guidelines[]` |
 | boilerplate | `lengths` { short, medium, long }, `context` |
 | rule | `title`, `chapter`, `body` (markdown), `do[]`, `dont[]`, `appliesTo[]` (asset ids) |
@@ -132,6 +132,18 @@ Each template offers up to four formats: Canva, Word (.docx), PowerPoint (.pptx)
 - At least one format is required. The build fails on a template with none.
 - Canva is the recommended format. When a template has a Canva link, its card's primary button is "Open in Canva," and the other formats follow as secondary buttons labeled "Word," "PowerPoint," and "PDF."
 - Only the formats a template has are shown. No empty or disabled buttons.
+- From 0.3.2, a template may also be an image: `formats.png` and `formats.jpg` are file paths under `files/` ending in `.png` and `.jpg` (or `.jpeg`). Each gets a button labeled "Download" ("Download PNG" and "Download JPG" when a template has both) that downloads the original file, byte for byte, under the same file name rule as the other template files (the file's own name). The build fails on a missing file. Variants take the same keys.
+
+### Template previews
+
+A card shows its thumbnail in a 4:3 box. By default (`"thumbnailFit": "cover"`) the image fills the box and is cropped to it. From 0.3.2, a template may set `"thumbnailFit": "contain"`: the whole thumbnail shows inside the 4:3 box with no cropping, and the space around it uses the shell's subtle surface, so it works in light and dark themes. Nothing else about the card changes. The setting applies to every variant's thumbnail.
+
+### Template categories
+
+Templates are filtered by `category`, a name on each template. From 0.3.2, `brand.json` may give a category a one-line description under `modules.templates.categories`: `[{ "name": "Slides", "description": "Built for 16:9 screens." }]`.
+
+- `name` matches a template's `category` exactly. The build fails on a name no template uses, and on a name listed twice.
+- The description shows under the filter chips while that category is selected. Nothing shows with "All" selected, or for a category with no description.
 
 ### Template variants
 
@@ -413,6 +425,8 @@ The inspector covers the 0.2 data additions: template formats (a Canva link fiel
 
 From 0.2.2: the font inspector has a group select (from `modules.fonts.groups`) and a web files slot, and the template inspector has a variants list (label, thumbnail, and optional format files per variant). Brand settings add the brand guide PDF slot and the font group list.
 
+From 0.3.2: the template inspector has PNG and JPG file slots under Formats and a Preview select for `thumbnailFit`. Category descriptions are edited in `brand.json` only.
+
 ### Upload handling
 
 - Size cap from config (default 25 MB). Larger files get a clear message and a link field instead.
@@ -547,6 +561,7 @@ CI blocks merge on failure.
 | 0.2.3 | Stabilization: "Download" button labels, "Copy hex code" on color cards, icon search results, color chips in their own pair. 0.2.2 instances build unchanged. | Released (v0.2.3) |
 | 0.3 | Email signature generator, New to the team, Office theme download, gradient colors. All optional; 0.2.2 instances build unchanged. Section 14. | Released (v0.3.0) |
 | 0.3.1 | The Create tab reads "Email signature" while the signature is its only page; the home page links to the signature below Quick downloads; search lists the signature page. 0.3.0 instances build unchanged. | Released (v0.3.1) |
+| 0.3.2 | Image templates: `png` and `jpg` formats with a Download button, `thumbnailFit: "contain"` for whole-image previews, and one-line category descriptions. All optional; 0.3.1 instances build unchanged. | Released (v0.3.2) |
 | 0.4 | Company descriptions, logo helper, analytics events (which turn Quick downloads into real usage data), curated photo set. | Planned |
 
 Work beyond 0.4 is tracked in the product roadmap document, outside this repo.

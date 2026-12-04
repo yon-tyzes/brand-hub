@@ -86,6 +86,14 @@
         }
       ]
     },
+    "templates": {
+      "categories": [
+        {
+          "name": "Backgrounds",
+          "description": "Set one as your background in your video call app before a meeting."
+        }
+      ]
+    },
     "office": {
       "themeName": "Pocket Comet",
       "colors": {

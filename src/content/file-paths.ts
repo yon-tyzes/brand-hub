@@ -1,5 +1,5 @@
 // Fields that point to files in the brand folder. Shared by the loader and the editor (no Node imports).
-import type { AnyRecord } from "../../schemas/asset.ts";
+import { TEMPLATE_FILE_FORMATS, type AnyRecord } from "../../schemas/asset.ts";
 import type { Brand } from "../../schemas/brand.ts";
 
 /** File paths brand.json points to, relative to the brand folder. Tolerates a brand not yet validated. */
@@ -24,10 +24,10 @@ export function filePaths(a: AnyRecord): { field: string; path: string }[] {
     case "template":
       return [
         { field: "thumbnail", path: a.thumbnail },
-        ...(["docx", "pptx", "pdf"] as const).flatMap((k) => (a.formats[k] ? [{ field: `formats.${k}`, path: a.formats[k] }] : [])),
+        ...TEMPLATE_FILE_FORMATS.flatMap((k) => (a.formats[k] ? [{ field: `formats.${k}`, path: a.formats[k] }] : [])),
         ...(a.variants ?? []).flatMap((v, i) => [
           { field: `variants.${i}.thumbnail`, path: v.thumbnail },
-          ...(["docx", "pptx", "pdf"] as const).flatMap((k) => (v.formats?.[k] ? [{ field: `variants.${i}.formats.${k}`, path: v.formats[k] }] : [])),
+          ...TEMPLATE_FILE_FORMATS.flatMap((k) => (v.formats?.[k] ? [{ field: `variants.${i}.formats.${k}`, path: v.formats[k] }] : [])),
         ]),
       ];
     default:
